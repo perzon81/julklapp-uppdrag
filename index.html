@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uppdrag: Operation Jul</title>
+<meta name="claude:search" content="Ett hemligt agentuppdrag i flera nivåer som två bröder löser tillsammans på en mobil. De matar in varsin kod, håller fingrarna på var sin skanner samtidigt och knäcker ett chiffer innan en överraskning avslöjas. Mörk neon-look i stil med ett spionspel eller escape room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0620;--panel:#160c33;--ink:#eef0ff;--dim:#a9a3d6;--cy:#2ef2ff;--mg:#ff2e9a;--ok:#7dff9a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#24104f 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,.d{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.05;margin:0}
+main{max-width:680px;margin:0 auto;padding:24px 18px 48px;min-height:100%;display:flex;flex-direction:column}
+.lvl{display:none;flex:1;flex-direction:column;gap:18px;animation:in .5s ease}
+.lvl.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+button,input{font:inherit}
+.btn{min-height:52px;border:0;border-radius:14px;background:var(--cy);color:#06121a;font-family:"Chakra Petch";font-weight:700;font-size:19px;cursor:pointer;padding:0 22px}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--mg);outline-offset:3px}
+.msg{min-height:1.5em;font-weight:600}
+.err{color:var(--mg)}.good{color:var(--ok)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.bar{display:flex;gap:6px;margin-bottom:22px}
+.bar i{flex:1;height:6px;border-radius:3px;background:#2c2160}
+.bar i.on{background:var(--cy);box-shadow:0 0 10px var(--cy)}
+</style>
+<style>
+.top{display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.top .bar{flex:1;margin:0}
+#snd{width:44px;height:44px;border-radius:12px;border:1px solid #3a2b7a;background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+.ipad{display:flex;gap:12px;align-items:center;background:#1d1242;border:1px solid #3a2b7a;border-radius:14px;padding:12px 14px}
+.ipad svg{flex:none;width:40px}
+</style>
+<div class="top"><div class="bar" id="bar"><i></i><i></i><i></i><i></i></div><button id="snd" aria-label="Ljud av/på">🔊</button></div>
+
+<!-- NIVÅ 0: Intro -->
+<style>
+.radar{width:min(62vw,240px);aspect-ratio:1;margin:8px auto;border-radius:50%;border:2px solid var(--cy);position:relative;overflow:hidden;box-shadow:0 0 40px #2ef2ff44,inset 0 0 40px #2ef2ff22}
+.radar::before{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,#2ef2ff88,transparent 25%);animation:spin 2.4s linear infinite}
+.radar::after{content:"";position:absolute;inset:25%;border-radius:50%;border:1px solid #2ef2ff66}
+.radar b{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--mg);box-shadow:0 0 12px var(--mg);animation:blink 1.2s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes blink{50%{opacity:.2}}
+#typed{min-height:9em;font-size:18px;white-space:pre-line}
+.cap{color:var(--mg);font-family:"Chakra Petch";font-weight:700;font-size:15px}
+</style>
+<section class="lvl on" id="l0">
+  <p class="cap">● Inkommande krypterad transmission</p>
+  <div class="radar"><b style="top:30%;left:62%"></b><b style="top:64%;left:30%"></b></div>
+  <h1 style="font-size:clamp(32px,9vw,46px)">Agent Edward &amp; Agent Ludwig</h1>
+  <div class="ipad"><svg viewBox="0 0 40 50" fill="none" stroke="#2ef2ff" stroke-width="2.5"><rect x="3" y="3" width="34" height="44" rx="5"/><circle cx="20" cy="41" r="2" fill="#2ef2ff"/></svg><p style="margin:0"><b>Lägg iPaden mellan er</b> på bordet och skruva upp ljudet 🔊. Ni kommer att behöva använda den samtidigt, sida vid sida.</p></div>
+  <button class="btn" id="recv" style="background:var(--mg);color:#fff">📡 Ta emot transmissionen</button>
+  <p id="typed"></p>
+  <button class="btn" id="start" hidden>Acceptera uppdraget</button>
+</section>
+
+<!-- NIVÅ 1: Koder -->
+<style>
+.field{display:grid;gap:6px;background:var(--panel);border:1px solid #3a2b7a;border-radius:16px;padding:14px}
+.field label{font-family:"Chakra Petch";font-weight:700;font-size:18px}
+.field input{height:56px;border-radius:12px;border:2px solid #3a2b7a;background:#0a0518;color:var(--cy);font-family:"Chakra Petch";font-size:26px;letter-spacing:.3em;text-align:center;text-transform:uppercase}
+</style>
+<section class="lvl" id="l1">
+  <h2 style="font-size:34px">Nivå 1: Identifiering</h2>
+  <p>Systemet släpper bara in två agenter samtidigt. Öppna era hemliga kuvert och skriv in era koder.</p>
+  <div class="field"><label for="cE">Agent Edward</label><input id="cE" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="····"></div>
+  <div class="field"><label for="cL">Agent Ludwig</label><input id="cL" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="····"></div>
+  <button class="btn" id="go1">Verifiera</button>
+  <p class="msg" id="m1" aria-live="polite"></p>
+</section>
+
+<!-- NIVÅ 2: Dubbel fingerskanner -->
+<style>
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pad{aspect-ratio:1;border-radius:22px;border:2px solid #3a2b7a;background:var(--panel);display:grid;place-items:center;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;position:relative}
+.pad svg{width:46%;opacity:.7}
+.pad span{position:absolute;bottom:10px;left:0;right:0;font-family:"Chakra Petch";font-weight:700}
+.pad.on{border-color:var(--cy);box-shadow:0 0 28px #2ef2ff66;background:#122a4a}
+.prog{height:14px;border-radius:7px;background:#2c2160;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--mg))}
+.hint{color:var(--dim);font-size:14px}
+</style>
+<section class="lvl" id="l2">
+  <h2 style="font-size:34px">Nivå 2: Dubbelskanning</h2>
+  <p>Ni måste bevisa att ni är två. Sätt er sida vid sida och <b>håll var sin tumme</b> på skannrarna <b>samtidigt</b> tills mätaren är full. Släpper någon så börjar ni om!</p>
+  <div class="pads">
+    <div class="pad" id="pE" role="button" aria-label="Edwards skanner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 3a8 8 0 0 0-8 8v2M20 13v-2a8 8 0 0 0-3-6.2M8 20c1-2 1-4 1-7a3 3 0 0 1 6 0c0 2 0 4-.6 6M12 13c0 3-.4 5.5-1.6 8M16.4 17c.3-1.3.6-2.6.6-4"/></svg><span>EDWARD</span></div>
+    <div class="pad" id="pL" role="button" aria-label="Ludwigs skanner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 3a8 8 0 0 0-8 8v2M20 13v-2a8 8 0 0 0-3-6.2M8 20c1-2 1-4 1-7a3 3 0 0 1 6 0c0 2 0 4-.6 6M12 13c0 3-.4 5.5-1.6 8M16.4 17c.3-1.3.6-2.6.6-4"/></svg><span>LUDWIG</span></div>
+  </div>
+  <div class="prog"><i id="pr"></i></div>
+  <p class="msg" id="m2" aria-live="polite"></p>
+  <p class="hint">På dator: håll ner tangenterna <b>E</b> och <b>L</b> samtidigt.</p>
+</section>
+
+<!-- NIVÅ 3: Chiffer -->
+<style>
+.cipher{display:flex;gap:10px;justify-content:center}
+.cipher b{width:clamp(54px,17vw,76px);aspect-ratio:3/4;display:grid;place-items:center;border-radius:12px;background:var(--panel);border:2px solid var(--mg);color:var(--mg);font-family:"Chakra Petch";font-size:clamp(32px,10vw,44px);box-shadow:0 0 18px #ff2e9a44}
+.abc{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-family:"Chakra Petch";font-size:15px;color:var(--dim)}
+.abc span{width:26px;text-align:center;border-radius:6px;background:#1d1242;padding:2px 0}
+.wheels{display:flex;gap:10px;justify-content:center}
+.wh{display:flex;flex-direction:column;align-items:center;gap:6px}
+.wh small{font-family:"Chakra Petch";font-weight:700;color:var(--dim);font-size:13px}
+.wh button{width:clamp(54px,17vw,76px);height:44px;border:0;border-radius:10px;background:#2c2160;color:var(--ink);font-size:18px;cursor:pointer}
+.wh button:focus-visible{outline:3px solid var(--cy)}
+.wh b{width:clamp(54px,17vw,76px);aspect-ratio:3/4;display:grid;place-items:center;border-radius:12px;background:var(--panel);border:2px solid var(--mg);color:var(--mg);font-family:"Chakra Petch";font-size:clamp(32px,10vw,44px);box-shadow:0 0 18px #ff2e9a44;transition:.2s}
+.wh b.ok{border-color:var(--ok);color:var(--ok);box-shadow:0 0 22px #7dff9a66}
+#tip{display:none;background:#1d1242;border-left:4px solid var(--cy);padding:12px 14px;border-radius:8px}
+.link{background:none;border:0;color:var(--cy);text-decoration:underline;cursor:pointer;padding:8px 0;min-height:44px;text-align:left}
+</style>
+<section class="lvl" id="l3">
+  <h2 style="font-size:34px">Nivå 3: Knäck chiffret</h2>
+  <p>Vi har snappat upp ett krypterat ord. Det avslöjar vart ni ska skickas. Knäck det!</p>
+  <p style="margin:0">Vrid på bokstäverna med pilarna. En bokstav som blir <b style="color:var(--ok)">grön</b> är knäckt. Ni turas om: <b>Edward</b> tar de två första och <b>Ludwig</b> de två sista!</p>
+  <div class="wheels" id="wheels"></div>
+  <div class="abc" id="abc"></div>
+  <button class="link" id="tipBtn">Behöver ni en ledtråd?</button>
+  <p id="tip">Varje bokstav har flyttats <b>3 steg framåt</b> i alfabetet. Tryck <b>▼ tre gånger</b> på varje bokstav så hittar ni det riktiga ordet.</p>
+  <p class="msg" id="m3" aria-live="polite"></p>
+</section>
+
+<!-- NIVÅ 4: Avslöjande -->
+<style>
+#l4{justify-content:center;text-align:center}
+#count{font-family:"Chakra Petch";font-size:clamp(90px,30vw,160px);color:var(--cy);text-shadow:0 0 30px var(--cy)}
+#loading{font-family:"Chakra Petch";font-weight:700;font-size:20px;color:var(--mg);animation:glitch .25s steps(2) infinite}
+@keyframes glitch{0%{transform:translate(0)}25%{transform:translate(-3px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,2px)}}
+#reveal{display:none;flex-direction:column;gap:16px;align-items:center}
+.big{font-size:clamp(40px,13vw,72px);background:linear-gradient(90deg,var(--cy),var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent}
+.goggles{width:min(70vw,280px)}
+.card{background:var(--panel);border:1px solid #3a2b7a;border-radius:18px;padding:18px;max-width:420px}
+.games{display:grid;gap:12px;width:100%;max-width:560px;text-align:left;margin-top:10px}
+.glist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.g{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid #3a2b7a;border-left:4px solid var(--c);border-radius:14px;padding:12px 14px}
+.g b{font-family:"Chakra Petch";font-size:20px;color:var(--c)}
+.g small{display:block;color:var(--dim)}
+.yt{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--mg);color:#fff;font-family:"Chakra Petch";font-weight:700;font-size:18px;text-decoration:none}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+</style>
+<section class="lvl" id="l4">
+  <div id="pre"><div id="count">3</div><p id="loading">LADDAR VIRTUELL VERKLIGHET…</p></div>
+  <div id="reveal">
+    <svg class="goggles" viewBox="0 0 280 130" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2ef2ff"/><stop offset="1" stop-color="#ff2e9a"/></linearGradient></defs><path d="M10 60 Q10 18 60 16 H220 Q270 18 270 60 V78 Q270 112 228 112 H180 Q158 112 150 92 Q140 76 130 92 Q122 112 100 112 H52 Q10 112 10 78Z" fill="#160c33" stroke="url(#g)" stroke-width="5"/><rect x="34" y="36" width="88" height="52" rx="18" fill="url(#g)" opacity=".55"/><rect x="158" y="36" width="88" height="52" rx="18" fill="url(#g)" opacity=".55"/><path d="M10 56 H0 M270 56 H280" stroke="url(#g)" stroke-width="8"/></svg>
+    <p class="cap">Uppdrag slutfört</p>
+    <h1 class="big" id="dest"></h1>
+    <div class="card">
+      <p style="margin:0 0 8px;font-size:18px">Agent Edward &amp; Agent Ludwig, ni ska till <b id="dest2"></b>!</p>
+      <p style="margin:0 0 8px">Det är en VR-arena där ni tar på er VR-glasögon och kliver in i en helt annan värld, där ni spelar <b>tillsammans</b> i ett lag. Precis som i det här uppdraget. 🕶️</p>
+      <p style="margin:0;color:var(--dim)">Ert presentkort väntar hos pappa. Säg lösenordet <b style="color:var(--cy)">"Uppdrag slutfört"</b> för att få det.</p>
+    </div>
+    <p class="d" style="font-size:24px">God jul! 🎄<br><span style="font-size:20px;color:var(--dim)">Kram från Pappa &amp; Linnea</span></p>
+    <div class="games">
+      <h2 style="font-size:26px">Välj ert uppdrag på VREX</h2>
+      <p style="margin:0;color:var(--dim)">Det här kan ni spela två och två. Tryck för att läsa mer och se bilder.</p>
+      <div class="glist" id="glist"></div>
+      <a class="yt" href="https://www.youtube.com/@vrexstockholm" target="_blank" rel="noopener">▶ Se filmer från VREX på YouTube</a>
+    </div>
+    <button class="link" id="again">Spela upp avslöjandet igen</button>
+  </div>
+</section>
+
+</main>
+<canvas id="fx"></canvas>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CODE_E="K7X2",CODE_L="M9Q4",KEY="VREX";
+const DEST=atob("VlJFWA=="); // målet, lite gömt för nyfikna agenter
+let lvl=0;
+const save=()=>{};
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+/* Ljud – syntetiserat direkt i webbläsaren */
+let ctx=null,sound=true,hum=null;
+function ac(){if(!sound)return null;if(!ctx){try{ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(ctx.state==="suspended")ctx.resume();return ctx}
+function tone(f,d,type,vol,at,to){const c=ac();if(!c)return;const t0=c.currentTime+(at||0),o=c.createOscillator(),g=c.createGain();
+  o.type=type||"square";o.frequency.setValueAtTime(f,t0);if(to)o.frequency.exponentialRampToValueAtTime(to,t0+d);
+  g.gain.setValueAtTime(vol||.07,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+d+.02)}
+function noise(d,vol,at){const c=ac();if(!c)return;const t0=c.currentTime+(at||0),b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=b.getChannelData(0);
+  for(let k=0;k<x.length;k++)x[k]=(Math.random()*2-1)*(1-k/x.length);const n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+  f.type="bandpass";f.frequency.setValueAtTime(400,t0);f.frequency.exponentialRampToValueAtTime(4000,t0+d);g.gain.value=vol||.15;n.buffer=b;n.connect(f).connect(g).connect(ac().destination);n.start(t0)}
+const sfx={
+  key:()=>tone(1800+Math.random()*400,.025,"square",.025),
+  tap:()=>tone(660,.06,"square",.05),
+  click:()=>tone(440+Math.random()*80,.04,"triangle",.06),
+  err:()=>{tone(180,.18,"sawtooth",.08);tone(140,.25,"sawtooth",.08,.15)},
+  ok:()=>[523,659,784].forEach((f,k)=>tone(f,.14,"square",.06,k*.09)),
+  lock:()=>tone(1200,.08,"triangle",.07),
+  count:()=>tone(880,.15,"square",.07),
+  fanfare:()=>{noise(.6,.18);[523,659,784,1047,784,1047,1319].forEach((f,k)=>tone(f,k===6?.7:.16,"square",.06,.5+k*.13));tone(65,1.2,"sawtooth",.08,.5,130)}
+};
+function humOn(){const c=ac();if(!c||hum)return;const o=c.createOscillator(),g=c.createGain();o.type="sawtooth";o.frequency.value=120;g.gain.value=.04;o.connect(g).connect(c.destination);o.start();hum={o,g}}
+function humSet(p){if(hum)hum.o.frequency.setTargetAtTime(120+p*700,ctx.currentTime,.03)}
+function humOff(){if(hum){try{hum.g.gain.setTargetAtTime(.0001,ctx.currentTime,.03);hum.o.stop(ctx.currentTime+.15)}catch(e){}hum=null}}
+$("snd").onclick=()=>{sound=!sound;$("snd").textContent=sound?"🔊":"🔇";if(!sound)humOff();else sfx.tap()};
+
+function show(n){
+  lvl=n;save();
+  document.querySelectorAll(".lvl").forEach((s,i)=>s.classList.toggle("on",i===n));
+  document.querySelectorAll("#bar i").forEach((b,i)=>b.classList.toggle("on",i<n));
+  window.scrollTo(0,0);
+  if(n===4)finale();
+}
+
+/* Intro */
+const intro="Er närvaro har upptäckts.\nVi behöver två agenter för ett topphemligt juluppdrag.\nUppdraget kan bara klaras om ni samarbetar.\nÄr ni redo?";
+let i=0;const t=$("typed");
+const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function type(){if(reduced){t.textContent=intro;$("start").hidden=false;return}
+  t.textContent=intro.slice(0,++i);if(intro[i-1]!==" "&&intro[i-1]!=="\n")sfx.key();
+  if(i<intro.length)setTimeout(type,intro[i-1]==="\n"?380:34);else{$("start").hidden=false;sfx.lock()}}
+$("recv").onclick=()=>{ac();$("recv").hidden=true;noise(.4,.12);setTimeout(type,450)};
+$("start").onclick=()=>{sfx.ok();show(1)};
+
+/* Nivå 1 */
+const norm=s=>s.trim().toUpperCase().replace(/\s/g,"");
+$("go1").onclick=()=>{
+  const e=norm($("cE").value),l=norm($("cL").value),m=$("m1");
+  const okE=e===CODE_E,okL=l===CODE_L;
+  if(okE&&okL){sfx.ok();m.className="msg good";m.textContent="✔ Båda agenterna verifierade.";buzz([60,40,60]);setTimeout(()=>show(2),900)}
+  else if(e===CODE_L&&l===CODE_E){sfx.err();m.className="msg err";m.textContent="Nästan! Ni har bytt plats på koderna 😉"}
+  else{sfx.err();m.className="msg err";m.textContent=!okE&&!okL?"✖ Ingen kod stämmer. Kolla kuverten igen.":!okE?"✖ Edwards kod stämmer inte.":"✖ Ludwigs kod stämmer inte.";buzz(200)}
+};
+
+/* Nivå 2: dubbel håll */
+const held={E:new Set(),L:new Set()},keys={E:false,L:false};
+let prog=0,last=0,raf=0,done2=false;
+const isOn=k=>held[k].size>0||keys[k];
+function paint(){$("pE").classList.toggle("on",isOn("E"));$("pL").classList.toggle("on",isOn("L"))}
+function tick(ts){
+  const dt=last?(ts-last)/1000:0;last=ts;
+  const both=isOn("E")&&isOn("L");
+  if(both){humOn();humSet(prog);prog=Math.min(1,prog+dt/3);$("m2").className="msg";$("m2").textContent="Skannar…"}
+  else if(prog>0){humOff();sfx.err();prog=0;$("m2").className="msg err";$("m2").textContent="Någon släppte! Börja om."}
+  $("pr").style.width=(prog*100)+"%";
+  if(prog>=1&&!done2){done2=true;humOff();sfx.ok();$("m2").className="msg good";$("m2").textContent="✔ Två agenter bekräftade!";buzz([80,50,80,50,200]);setTimeout(()=>show(3),1000);return}
+  raf=requestAnimationFrame(tick);
+}
+function startLoop(){if(!raf&&!done2){last=0;raf=requestAnimationFrame(tick)}}
+for(const k of["E","L"]){
+  const p=$("p"+k);
+  p.addEventListener("pointerdown",e=>{e.preventDefault();held[k].add(e.pointerId);try{p.setPointerCapture(e.pointerId)}catch(x){}paint();buzz(20);sfx.tap();startLoop()});
+  const up=e=>{held[k].delete(e.pointerId);paint()};
+  p.addEventListener("pointerup",up);p.addEventListener("pointercancel",up);p.addEventListener("lostpointercapture",up);
+  p.addEventListener("contextmenu",e=>e.preventDefault());
+}
+addEventListener("keydown",e=>{const k=e.key.toUpperCase();if(lvl===2&&(k==="E"||k==="L")){keys[k]=true;paint();startLoop()}});
+addEventListener("keyup",e=>{const k=e.key.toUpperCase();if(k==="E"||k==="L"){keys[k]=false;paint()}});
+
+/* Nivå 3 */
+$("abc").innerHTML="ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ".slice(0,26).split("").map(c=>`<span>${c}</span>`).join("");
+$("tipBtn").onclick=()=>{$("tip").style.display="block";$("tipBtn").style.display="none"};
+const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ",start="YUHA",who=["Edward","Edward","Ludwig","Ludwig"];
+const pos=start.split("").map(ch=>A.indexOf(ch));let done3=false;
+$("wheels").innerHTML=pos.map((_,j)=>`<div class="wh"><small>${who[j]}</small><button data-j="${j}" data-d="1" aria-label="Bokstav ${j+1} upp">▲</button><b id="w${j}"></b><button data-j="${j}" data-d="-1" aria-label="Bokstav ${j+1} ner">▼</button></div>`).join("");
+function drawW(){
+  let all=true;
+  pos.forEach((p,j)=>{const b=$("w"+j),ok=A[p]===KEY[j];b.textContent=A[p];b.classList.toggle("ok",ok);if(!ok)all=false});
+  if(all&&!done3){done3=true;sfx.ok();const m=$("m3");m.className="msg good";m.textContent="✔ Chiffret knäckt! Ordet är "+KEY+"…";buzz([60,40,60]);setTimeout(()=>show(4),1400)}
+}
+$("wheels").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||done3)return;const j=+b.dataset.j;
+  const wasOk=A[pos[j]]===KEY[j];pos[j]=(pos[j]+(+b.dataset.d)+26)%26;buzz(10);sfx.click();drawW();
+  if(!wasOk&&A[pos[j]]===KEY[j]){buzz([30,30,30]);if(!done3)sfx.lock()}});
+drawW();
+
+/* Nivå 4: final */
+function finale(){
+  $("dest").textContent=DEST;$("dest2").textContent=DEST;
+  $("pre").style.display="block";$("reveal").style.display="none";
+  let n=3;$("count").textContent=n;sfx.count();
+  const iv=setInterval(()=>{n--;if(n>0){$("count").textContent=n;buzz(40);sfx.count()}else{clearInterval(iv);$("pre").style.display="none";$("reveal").style.display="flex";buzz([100,60,100,60,400]);sfx.fanfare();confetti()}},1000);
+}
+$("again").onclick=()=>finale();
+const G=[
+ ["Skull Adventure","Äventyr med klurigheter som ni löser ihop","2–5 spelare · från 9 år","skull-adventure","#2ef2ff"],
+ ["High Voltage","VR-escape room: ta er ut innan tiden tar slut","2–5 spelare · från 10 år","high-voltage","#ffd84d"],
+ ["Zombie Apocalypse","Action där ni försvarar er mot zombiehorder","2–5 spelare · från 11 år","zombie-apocalypse","#7dff9a"],
+ ["Lost City","Zombieaction i en övergiven stad","2–5 spelare · från 11 år","lost-city","#ff2e9a"]];
+$("glist").innerHTML=G.map(g=>`<a class="g" style="--c:${g[4]}" href="https://vrex.se/upplevelser/${g[3]}" target="_blank" rel="noopener"><b>${g[0]}</b><small>${g[1]}</small><small>${g[2]}</small></a>`).join("");
+
+function confetti(){
+  if(reduced)return;
+  const c=$("fx"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const cols=["#2ef2ff","#ff2e9a","#7dff9a","#ffffff","#ffd84d"];
+  const ps=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,s:5+Math.random()*7,c:cols[Math.random()*cols.length|0]}));
+  let f=0;
+  (function draw(){x.clearRect(0,0,c.width,c.height);
+    for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}
+    if(++f<260)requestAnimationFrame(draw);else x.clearRect(0,0,c.width,c.height)})();
+}
+
+}
+</script>
+</body>
+</html>
