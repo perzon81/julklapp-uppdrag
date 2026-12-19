@@ -14,10 +14,11 @@
 <style>
 :root{color-scheme:dark;--bg:#0c0620;--panel:#160c33;--ink:#eef0ff;--dim:#a9a3d6;--cy:#2ef2ff;--mg:#ff2e9a;--ok:#7dff9a}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html{background:var(--bg)}
+html,body{min-height:100%}
 html:fullscreen,html:-webkit-full-screen{background:var(--bg)}
 html{overflow-y:auto}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#24104f 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(120% 900px at 50% 0%,#24104f 0%,var(--bg) 70%) no-repeat,var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,.d{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.05;margin:0}
 main{max-width:680px;margin:0 auto;padding:24px 18px 48px;min-height:100%;display:flex;flex-direction:column}
 .lvl{display:none;flex:1;flex-direction:column;gap:18px;animation:in .5s ease}
@@ -139,16 +140,19 @@ button,input{font:inherit}
 #count{font-family:"Chakra Petch";font-size:clamp(90px,30vw,160px);color:var(--cy);text-shadow:0 0 30px var(--cy)}
 #loading{font-family:"Chakra Petch";font-weight:700;font-size:20px;color:var(--mg);animation:glitch .25s steps(2) infinite}
 @keyframes glitch{0%{transform:translate(0)}25%{transform:translate(-3px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,2px)}}
-#reveal{display:none;flex-direction:column;gap:16px;align-items:center}
+#reveal{display:none;flex-direction:column;gap:18px;align-items:center;width:100%;padding-bottom:40px}
 .big{font-size:clamp(40px,13vw,72px);background:linear-gradient(90deg,var(--cy),var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent}
 .goggles{width:min(70vw,280px)}
-.card{background:var(--panel);border:1px solid #3a2b7a;border-radius:18px;padding:18px;max-width:420px}
-.games{display:grid;gap:12px;width:100%;max-width:560px;text-align:left;margin-top:10px}
+.card{background:var(--panel);border:1px solid #3a2b7a;border-radius:18px;padding:22px 24px;width:100%;max-width:560px;line-height:1.6}
+.sig{margin:6px 0 0;font-size:26px}.sig span{display:block;margin-top:6px;font-size:18px;color:var(--dim)}
+.sep{width:100%;max-width:560px;height:1px;background:linear-gradient(90deg,transparent,#3a2b7a,transparent);margin:18px 0 4px}
+.games{display:grid;gap:14px;width:100%;max-width:560px;text-align:left}
+.games h2,.games>p{text-align:center}
 .glist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
 .g{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid #3a2b7a;border-left:4px solid var(--c);border-radius:14px;padding:12px 14px}
 .g b{font-family:"Chakra Petch";font-size:20px;color:var(--c)}
 .g small{display:block;color:var(--dim)}
-.yt{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--mg);color:#fff;font-family:"Chakra Petch";font-weight:700;font-size:18px;text-decoration:none}
+.yt{margin-top:6px;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--mg);color:#fff;font-family:"Chakra Petch";font-weight:700;font-size:18px;text-decoration:none}
 canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
 </style>
 <section class="lvl" id="l4">
@@ -162,14 +166,15 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
       <p style="margin:0 0 8px">Det är en VR-arena där ni tar på er VR-glasögon och kliver in i en helt annan värld, där ni spelar <b>tillsammans</b> i ett lag. Precis som i det här uppdraget. 🕶️</p>
       <p style="margin:0;color:var(--dim)">Ert presentkort väntar hos pappa. Säg lösenordet <b style="color:var(--cy)">"Uppdrag slutfört"</b> för att få det.</p>
     </div>
-    <p class="d" style="font-size:24px">God jul! 🎄<br><span style="font-size:20px;color:var(--dim)">Kram från Pappa &amp; Linnea</span></p>
+    <p class="d sig">God jul! 🎄<span>Kram från Pappa &amp; Linnea</span></p>
+    <div class="sep"></div>
     <div class="games">
       <h2 style="font-size:26px">Välj ert uppdrag på VREX</h2>
       <p style="margin:0;color:var(--dim)">Det här kan ni spela två och två. Tryck för att läsa mer och se bilder.</p>
       <div class="glist" id="glist"></div>
       <a class="yt" href="https://www.youtube.com/@vrexstockholm" target="_blank" rel="noopener">▶ Se filmer från VREX på YouTube</a>
     </div>
-    <button class="link" id="again">Spela upp avslöjandet igen</button>
+    <button class="link" id="again" style="margin-top:8px;text-align:center">Spela upp avslöjandet igen</button>
   </div>
 </section>
 
