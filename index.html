@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0c0620">
 <title>Uppdrag: Operation Jul</title>
 <meta name="claude:search" content="Ett hemligt agentuppdrag i flera nivåer som två bröder löser tillsammans på en mobil. De matar in varsin kod, håller fingrarna på var sin skanner samtidigt och knäcker ett chiffer innan en överraskning avslöjas. Mörk neon-look i stil med ett spionspel eller escape room.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,6 +15,8 @@
 :root{color-scheme:dark;--bg:#0c0620;--panel:#160c33;--ink:#eef0ff;--dim:#a9a3d6;--cy:#2ef2ff;--mg:#ff2e9a;--ok:#7dff9a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html:fullscreen,html:-webkit-full-screen{background:var(--bg)}
+html{overflow-y:auto}
 body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#24104f 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,.d{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.05;margin:0}
 main{max-width:680px;margin:0 auto;padding:24px 18px 48px;min-height:100%;display:flex;flex-direction:column}
@@ -181,6 +187,7 @@ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 /* Ljud – syntetiserat direkt i webbläsaren */
 let ctx=null,sound=true,hum=null;
+function goFull(){const d=document.documentElement;try{const f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!(document.fullscreenElement||document.webkitFullscreenElement)){const p=f.call(d);if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
 let unlocked=false;
 function unlock(){if(unlocked)return;unlocked=true;
   try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
@@ -224,7 +231,7 @@ const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function type(){if(reduced){t.textContent=intro;$("start").hidden=false;return}
   t.textContent=intro.slice(0,++i);if(intro[i-1]!==" "&&intro[i-1]!=="\n")sfx.key();
   if(i<intro.length)setTimeout(type,intro[i-1]==="\n"?380:34);else{$("start").hidden=false;sfx.lock()}}
-$("recv").onclick=()=>{unlock();$("recv").hidden=true;noise(.4,.12);setTimeout(type,450)};
+$("recv").onclick=()=>{unlock();goFull();$("recv").hidden=true;noise(.4,.12);setTimeout(type,450)};
 $("start").onclick=()=>{sfx.ok();show(1)};
 
 /* Nivå 1 */
